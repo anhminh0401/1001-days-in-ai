@@ -1,0 +1,119 @@
+[
+  {
+    "sample_id": "P01-01",
+    "category": "clear_billing_a0",
+    "raw_ticket": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!",
+    "triage_json": {
+      "extraction_status": "ok",
+      "title": "Lỗi trừ tiền nhưng đơn hàng hiển thị chưa thanh toán khi dùng Visa",
+      "priority": "A0",
+      "team": "billing",
+      "reproduction_steps": [
+        "Bấm thanh toán bằng thẻ Visa",
+        "Ứng dụng bị treo màn hình trắng"
+      ],
+      "evidence_quote": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!"
+    },
+    "api_http_status": 201,
+    "db_record_id": 1,
+    "verified_step6": true,
+    "prompt_version": "1.0.0-zeroshot",
+    "prompt_hash": "690b3ddf8c6da0dc",
+    "model_name": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "latency_ms": 2304
+  },
+  {
+    "sample_id": "P01-02",
+    "category": "clear_with_steps_auth",
+    "raw_ticket": "Mình mở app trên Android, nhập số điện thoại 0909xxx, bấm Gửi mã OTP, chờ 3 phút không thấy tin nhắn SMS nào, bấm Gửi lại mã thì màn hình xoay mãi không vào được tài khoản.",
+    "triage_json": {
+      "extraction_status": "ok",
+      "title": "Lỗi không nhận được mã OTP và treo màn hình khi đăng nhập trên Android",
+      "priority": "A0",
+      "team": "auth",
+      "reproduction_steps": [
+        "Mở ứng dụng trên Android",
+        "Nhập số điện thoại 0909xxx và bấm Gửi mã OTP",
+        "Chờ 3 phút không thấy tin nhắn SMS",
+        "Bấm Gửi lại mã thì màn hình xoay mãi không vào được tài khoản"
+      ],
+      "evidence_quote": "nhập số điện thoại 0909xxx, bấm Gửi mã OTP, chờ 3 phút không thấy tin nhắn SMS nào, bấm Gửi lại mã thì màn hình xoay mãi không vào được tài khoản"
+    },
+    "api_http_status": 201,
+    "db_record_id": 2,
+    "verified_step6": true,
+    "prompt_version": "1.0.0-zeroshot",
+    "prompt_hash": "690b3ddf8c6da0dc",
+    "model_name": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "latency_ms": 2097
+  },
+  {
+    "sample_id": "P01-03",
+    "category": "rambling_ui_a2",
+    "raw_ticket": "Chào shop, mình là khách quen mua bên bạn 2 năm nay rồi, đồ giao nhanh lắm mình rất thích. Hôm nay rảnh lên góp ý nhỏ xíu thôi là cái nút Áp dụng mã ở trang thanh toán trên màn hình nhỏ nó hơi bị che mất nửa chữ, vẫn bấm áp mã bình thường nhé, chỉ hơi xấu xíu thôi.",
+    "triage_json": {
+      "extraction_status": "ok",
+      "title": "Nút Áp dụng mã bị che nửa chữ trên màn hình nhỏ",
+      "priority": "A2",
+      "team": "ui",
+      "reproduction_steps": null,
+      "evidence_quote": "cái nút Áp dụng mã ở trang thanh toán trên màn hình nhỏ nó hơi bị che mất nửa chữ"
+    },
+    "api_http_status": 201,
+    "db_record_id": 3,
+    "verified_step6": true,
+    "prompt_version": "1.0.0-zeroshot",
+    "prompt_hash": "690b3ddf8c6da0dc",
+    "model_name": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "latency_ms": 3481
+  },
+  {
+    "sample_id": "P01-04",
+    "category": "missing_info_vague",
+    "raw_ticket": "Alo admin ơi app bị sao rồi ấy, xử lý gấp giúp mình với!",
+    "triage_json": {
+      "extraction_status": "cannot_extract",
+      "title": "Không đủ thông tin để phân loại ticket",
+      "priority": "unknown",
+      "team": "unknown",
+      "reproduction_steps": null,
+      "evidence_quote": null
+    },
+    "api_http_status": 201,
+    "db_record_id": 4,
+    "verified_step6": true,
+    "prompt_version": "1.0.0-zeroshot",
+    "prompt_hash": "690b3ddf8c6da0dc",
+    "model_name": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "latency_ms": 774
+  },
+  {
+    "sample_id": "P01-05",
+    "category": "clear_billing_a1_with_steps",
+    "raw_ticket": "Mình vào Lịch sử đơn hàng, chọn đơn #8821 đã thanh toán hôm qua rồi bấm Xuất hóa đơn VAT, điền mã số thuế xong bấm Xác nhận nhưng nút không tải file PDF về.",
+    "triage_json": {
+      "extraction_status": "ok",
+      "title": "Lỗi không tải được file PDF khi xuất hóa đơn VAT",
+      "priority": "A1",
+      "team": "billing",
+      "reproduction_steps": [
+        "Vào Lịch sử đơn hàng",
+        "Chọn đơn #8821 đã thanh toán hôm qua",
+        "Bấm Xuất hóa đơn VAT, điền mã số thuế xong bấm Xác nhận"
+      ],
+      "evidence_quote": "Mình vào Lịch sử đơn hàng, chọn đơn #8821 đã thanh toán hôm qua rồi bấm Xuất hóa đơn VAT, điền mã số thuế xong bấm Xác nhận nhưng nút không tải file PDF về."
+    },
+    "api_http_status": 201,
+    "db_record_id": 5,
+    "verified_step6": true,
+    "prompt_version": "1.0.0-zeroshot",
+    "prompt_hash": "690b3ddf8c6da0dc",
+    "model_name": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "latency_ms": 2110
+  }
+]

@@ -1,0 +1,1058 @@
+[
+  {
+    "label": "Run 1 — Zero-shot",
+    "template_name": "triage_v1_zeroshot",
+    "thinking_mode": "off",
+    "total": 12,
+    "schema_valid_count": 12,
+    "schema_valid_rate": 100.0,
+    "api_db_pass_count": 12,
+    "status_exact_rate": 100.0,
+    "priority_exact_rate": 91.7,
+    "team_exact_rate": 100.0,
+    "null_steps_accuracy": 75.0,
+    "full_exact_count": 8,
+    "full_exact_rate": 66.7,
+    "abstention_rate": 16.7,
+    "avg_latency_ms": 2789,
+    "rows": [
+      {
+        "id": "H01",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Bị trừ tiền 2 lần cho cùng một đơn hàng khi thanh toán QR Pay",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": null,
+          "evidence_quote": "Tài khoản ngân hàng của mình bị trừ tiền 2 lần cho cùng một đơn hàng #DH9042 khi thanh toán qua QR Pay"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 4857
+      },
+      {
+        "id": "H02",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi đăng nhập báo Phiên không hợp lệ và văng ra màn hình login",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": [
+            "Đăng nhập bằng Google hoặc email"
+          ],
+          "evidence_quote": "đăng nhập bằng Google hay email đều báo 'Phiên không hợp lệ' rồi đẩy ngược ra màn hình login"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": false
+        },
+        "latency_ms": 1424
+      },
+      {
+        "id": "H03",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Áp dụng mã giảm giá nhưng tổng tiền không thay đổi",
+          "priority": "A1",
+          "team": "billing",
+          "reproduction_steps": [
+            "Mở giỏ hàng",
+            "Chọn mã giảm giá GIAM20",
+            "Bấm Áp dụng"
+          ],
+          "evidence_quote": "Mình mở Giỏ hàng -> chọn mã giảm giá GIAM20 -> bấm Áp dụng thì báo mã hợp lệ nhưng tổng tiền không giảm đồng nào"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "billing",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2287
+      },
+      {
+        "id": "H04",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Không nhận được email khôi phục mật khẩu khi bấm Quên mật khẩu",
+          "priority": "A1",
+          "team": "auth",
+          "reproduction_steps": [
+            "Bấm Quên mật khẩu",
+            "Nhập email công ty",
+            "Bấm Gửi link khôi phục"
+          ],
+          "evidence_quote": "Mình bấm Quên mật khẩu, nhập email công ty, bấm Gửi link khôi phục thì hệ thống báo đã gửi nhưng kiểm tra cả hộp thư rác vẫn không có email"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2391
+      },
+      {
+        "id": "H05",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi tiêu đề sản phẩm đè lên giá tiền khi xoay ngang máy tính bảng",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": [
+            "Truy cập trang danh sách sản phẩm",
+            "Xoay ngang máy tính bảng"
+          ],
+          "evidence_quote": "Ở trang danh sách sản phẩm khi xoay ngang máy tính bảng, tiêu đề sản phẩm dài quá bị đè lên giá tiền"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": false
+        },
+        "latency_ms": 4082
+      },
+      {
+        "id": "H06",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Logo trang thanh toán bị mờ và lệch vị trí",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Logo công ty ở góc trên bên trái trang thanh toán bị mờ và lệch sang phải một chút trên màn hình laptop"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 4540
+      },
+      {
+        "id": "H07",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1970
+      },
+      {
+        "id": "H08",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Không nhận được tiền hoàn vào ví sau khi hủy đơn #7731",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": [
+            "Hủy đơn hàng #7731",
+            "Kiểm tra số dư ví và lịch sử giao dịch"
+          ],
+          "evidence_quote": "hủy đơn #7731 cách đây 5 ngày và hệ thống báo đã hoàn tiền về ví, nhưng số dư ví vẫn bằng 0"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": false
+        },
+        "latency_ms": 2567
+      },
+      {
+        "id": "H09",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi nhập mã 2FA liên tục báo sai dù thời gian đồng bộ chính xác",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": [
+            "Vào Hồ sơ",
+            "Chọn Liên kết tài khoản",
+            "Bấm bật Xác thực 2 lớp (2FA)",
+            "Quét mã QR xong nhập 6 số"
+          ],
+          "evidence_quote": "Mình vào Hồ sơ -> Liên kết tài khoản -> bấm bật Xác thực 2 lớp (2FA) -> quét mã QR xong nhập 6 số thì báo mã sai liên tục dù giờ máy đúng."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": false,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1978
+      },
+      {
+        "id": "H10",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi sai chính tả từ Đã thanh toan trên trang lịch sử hóa đơn",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Trang lịch sử hóa đơn hiện sai chính tả chữ 'Đã thanh toàn' thành 'Đã thanh toan' thiếu dấu"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2569
+      },
+      {
+        "id": "H11",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2046
+      },
+      {
+        "id": "H12",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi trang trắng và API trả 503 khi đăng nhập hệ thống",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": [
+            "Truy cập vào màn hình đăng nhập",
+            "Nhập email và mật khẩu",
+            "Bấm nút Đăng nhập"
+          ],
+          "evidence_quote": "mình vào màn hình đăng nhập, nhập đúng email và mật khẩu, bấm Đăng nhập thì trang trắng tinh và API trả 503"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2753
+      }
+    ]
+  },
+  {
+    "label": "Run 2 — Few-shot (4 ex)",
+    "template_name": "triage_v2_fewshot",
+    "thinking_mode": "off",
+    "total": 12,
+    "schema_valid_count": 12,
+    "schema_valid_rate": 100.0,
+    "api_db_pass_count": 12,
+    "status_exact_rate": 100.0,
+    "priority_exact_rate": 100.0,
+    "team_exact_rate": 100.0,
+    "null_steps_accuracy": 100.0,
+    "full_exact_count": 12,
+    "full_exact_rate": 100.0,
+    "abstention_rate": 16.7,
+    "avg_latency_ms": 1752,
+    "rows": [
+      {
+        "id": "H01",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Bị trừ tiền 2 lần cho cùng một đơn hàng khi thanh toán qua QR Pay",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": null,
+          "evidence_quote": "Tài khoản ngân hàng của mình bị trừ tiền 2 lần cho cùng một đơn hàng #DH9042 khi thanh toán qua QR Pay"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1944
+      },
+      {
+        "id": "H02",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi phiên không hợp lệ khi đăng nhập bằng Google hoặc email",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": null,
+          "evidence_quote": "đăng nhập bằng Google hay email đều báo 'Phiên không hợp lệ' rồi đẩy ngược ra màn hình login, hoàn toàn không vào được app."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1110
+      },
+      {
+        "id": "H03",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Tổng tiền không giảm khi áp dụng mã giảm giá hợp lệ trong giỏ hàng",
+          "priority": "A1",
+          "team": "billing",
+          "reproduction_steps": [
+            "Mở Giỏ hàng",
+            "Chọn mã giảm giá GIAM20",
+            "Bấm Áp dụng"
+          ],
+          "evidence_quote": "chọn mã giảm giá GIAM20 -> bấm Áp dụng thì báo mã hợp lệ nhưng tổng tiền không giảm đồng nào"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "billing",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 3934
+      },
+      {
+        "id": "H04",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Không nhận được email khôi phục mật khẩu khi bấm Quên mật khẩu",
+          "priority": "A1",
+          "team": "auth",
+          "reproduction_steps": [
+            "Bấm Quên mật khẩu",
+            "Nhập email công ty",
+            "Bấm Gửi link khôi phục"
+          ],
+          "evidence_quote": "bấm Gửi link khôi phục thì hệ thống báo đã gửi nhưng kiểm tra cả hộp thư rác vẫn không có email"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1406
+      },
+      {
+        "id": "H05",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Tiêu đề sản phẩm dài bị đè lên giá tiền khi xoay ngang máy tính bảng",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "tiêu đề sản phẩm dài quá bị đè lên giá tiền, bấm mua vẫn được bình thường."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1429
+      },
+      {
+        "id": "H06",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Logo trang thanh toán bị mờ và lệch vị trí trên laptop",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Logo công ty ở góc trên bên trái trang thanh toán bị mờ và lệch sang phải một chút trên màn hình laptop"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1955
+      },
+      {
+        "id": "H07",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2223
+      },
+      {
+        "id": "H08",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Hệ thống báo đã hoàn tiền đơn #7731 nhưng số dư ví vẫn bằng 0",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": null,
+          "evidence_quote": "hệ thống báo đã hoàn tiền về ví, nhưng số dư ví vẫn bằng 0 và không thấy giao dịch hoàn tiền nào."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1460
+      },
+      {
+        "id": "H09",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi mã 2FA không chính xác khi liên kết tài khoản",
+          "priority": "A1",
+          "team": "auth",
+          "reproduction_steps": [
+            "Vào Hồ sơ",
+            "Chọn Liên kết tài khoản",
+            "Bấm bật Xác thực 2 lớp (2FA)",
+            "Quét mã QR xong nhập 6 số và gặp lỗi mã sai"
+          ],
+          "evidence_quote": "bấm bật Xác thực 2 lớp (2FA) -&gt; quét mã QR xong nhập 6 số thì báo mã sai liên tục dù giờ máy đúng."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2006
+      },
+      {
+        "id": "H10",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Sai chính tả chữ 'Đã thanh toán' trong trang lịch sử hóa đơn",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Trang lịch sử hóa đơn hiện sai chính tả chữ 'Đã thanh toàn' thành 'Đã thanh toan' thiếu dấu, nhìn hơi kỳ thôi chứ tải hóa đơn vẫn bình thường."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1355
+      },
+      {
+        "id": "H11",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 874
+      },
+      {
+        "id": "H12",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi 503 màn hình trắng khi đăng nhập hệ thống",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": [
+            "Vào màn hình đăng nhập",
+            "Nhập email và mật khẩu",
+            "Bấm Đăng nhập và gặp trang trắng tinh cùng lỗi API 503"
+          ],
+          "evidence_quote": "bấm Đăng nhập thì trang trắng tinh và API trả 503 suốt 1 tiếng nay không ai trong công ty mình vào được."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1328
+      }
+    ]
+  },
+  {
+    "label": "Run 3 — Few-shot + Thinking Low",
+    "template_name": "triage_v2_fewshot",
+    "thinking_mode": "low",
+    "total": 12,
+    "schema_valid_count": 12,
+    "schema_valid_rate": 100.0,
+    "api_db_pass_count": 12,
+    "status_exact_rate": 100.0,
+    "priority_exact_rate": 100.0,
+    "team_exact_rate": 100.0,
+    "null_steps_accuracy": 91.7,
+    "full_exact_count": 11,
+    "full_exact_rate": 91.7,
+    "abstention_rate": 16.7,
+    "avg_latency_ms": 1809,
+    "rows": [
+      {
+        "id": "H01",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Bị trừ tiền 2 lần cho đơn hàng #DH9042 khi thanh toán qua QR Pay",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": null,
+          "evidence_quote": "Tài khoản ngân hàng của mình bị trừ tiền 2 lần cho cùng một đơn hàng #DH9042 khi thanh toán qua QR Pay"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 2580
+      },
+      {
+        "id": "H02",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi Phiên không hợp lệ khi đăng nhập bằng Google hoặc email",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": null,
+          "evidence_quote": "đăng nhập bằng Google hay email đều báo 'Phiên không hợp lệ' rồi đẩy ngược ra màn hình login, hoàn toàn không vào được app."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1237
+      },
+      {
+        "id": "H03",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Áp dụng mã giảm giá thành công nhưng tổng tiền không thay đổi",
+          "priority": "A1",
+          "team": "billing",
+          "reproduction_steps": [
+            "Mở Giỏ hàng",
+            "Chọn mã giảm giá GIAM20",
+            "Bấm Áp dụng"
+          ],
+          "evidence_quote": "bấm Áp dụng thì báo mã hợp lệ nhưng tổng tiền không giảm đồng nào"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "billing",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1300
+      },
+      {
+        "id": "H04",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Không nhận được email khôi phục mật khẩu khi bấm Quên mật khẩu",
+          "priority": "A1",
+          "team": "auth",
+          "reproduction_steps": [
+            "Bấm Quên mật khẩu",
+            "Nhập email công ty",
+            "Bấm Gửi link khôi phục"
+          ],
+          "evidence_quote": "nhập email công ty, bấm Gửi link khôi phục thì hệ thống báo đã gửi nhưng kiểm tra cả hộp thư rác vẫn không có email"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1330
+      },
+      {
+        "id": "H05",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Tiêu đề sản phẩm đè lên giá tiền khi xoay ngang máy tính bảng",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": [
+            "Sử dụng máy tính bảng",
+            "Mở trang danh sách sản phẩm",
+            "Xoay ngang màn hình"
+          ],
+          "evidence_quote": "Ở trang danh sách sản phẩm khi xoay ngang máy tính bảng, tiêu đề sản phẩm dài quá bị đè lên giá tiền, bấm mua vẫn được bình thường."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": false
+        },
+        "latency_ms": 1319
+      },
+      {
+        "id": "H06",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Logo công ty bị mờ và lệch vị trí ở trang thanh toán trên laptop",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Logo công ty ở góc trên bên trái trang thanh toán bị mờ và lệch sang phải một chút trên màn hình laptop"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 4555
+      },
+      {
+        "id": "H07",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 3257
+      },
+      {
+        "id": "H08",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Hủy đơn hàng #7731 đã báo hoàn tiền nhưng số dư ví vẫn bằng 0",
+          "priority": "A0",
+          "team": "billing",
+          "reproduction_steps": null,
+          "evidence_quote": "hệ thống báo đã hoàn tiền về ví, nhưng số dư ví vẫn bằng 0 và không thấy giao dịch hoàn tiền nào."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "billing",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1057
+      },
+      {
+        "id": "H09",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Báo lỗi mã 2FA liên tục dù nhập đúng giờ trên thiết bị",
+          "priority": "A1",
+          "team": "auth",
+          "reproduction_steps": [
+            "Vào Hồ sơ",
+            "Chọn Liên kết tài khoản",
+            "Bấm bật Xác thực 2 lớp (2FA)",
+            "Quét mã QR xong nhập 6 số và gặp lỗi mã sai liên tục"
+          ],
+          "evidence_quote": "bấm bật Xác thực 2 lớp (2FA) -&gt; quét mã QR xong nhập 6 số thì báo mã sai liên tục dù giờ máy đúng."
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A1",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1309
+      },
+      {
+        "id": "H10",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi sai chính tả chữ Đã thanh toán trên trang lịch sử hóa đơn",
+          "priority": "A2",
+          "team": "ui",
+          "reproduction_steps": null,
+          "evidence_quote": "Trang lịch sử hóa đơn hiện sai chính tả chữ 'Đã thanh toàn' thành 'Đã thanh toan' thiếu dấu"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A2",
+          "team": "ui",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1134
+      },
+      {
+        "id": "H11",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "cannot_extract",
+          "title": "Không đủ thông tin để phân loại ticket",
+          "priority": "unknown",
+          "team": "unknown",
+          "reproduction_steps": null,
+          "evidence_quote": null
+        },
+        "expected": {
+          "extraction_status": "cannot_extract",
+          "priority": "unknown",
+          "team": "unknown",
+          "steps_should_be_null": true
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1224
+      },
+      {
+        "id": "H12",
+        "schema_valid": true,
+        "api_db_saved": true,
+        "predicted": {
+          "extraction_status": "ok",
+          "title": "Lỗi trang trắng và API trả 503 khi đăng nhập hệ thống",
+          "priority": "A0",
+          "team": "auth",
+          "reproduction_steps": [
+            "Vào màn hình đăng nhập",
+            "Nhập email và mật khẩu",
+            "Bấm Đăng nhập và gặp trang trắng tinh, API trả lỗi 503"
+          ],
+          "evidence_quote": "nhập đúng email và mật khẩu, bấm Đăng nhập thì trang trắng tinh và API trả 503 suốt 1 tiếng nay"
+        },
+        "expected": {
+          "extraction_status": "ok",
+          "priority": "A0",
+          "team": "auth",
+          "steps_should_be_null": false
+        },
+        "matches": {
+          "status": true,
+          "priority": true,
+          "team": true,
+          "null_steps": true
+        },
+        "latency_ms": 1411
+      }
+    ]
+  }
+]

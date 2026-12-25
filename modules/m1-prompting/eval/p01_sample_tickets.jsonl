@@ -1,0 +1,5 @@
+{"id": "P01-01", "category": "clear_billing_a0", "raw_ticket": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!"}
+{"id": "P01-02", "category": "clear_with_steps_auth", "raw_ticket": "Mình mở app trên Android, nhập số điện thoại 0909xxx, bấm Gửi mã OTP, chờ 3 phút không thấy tin nhắn SMS nào, bấm Gửi lại mã thì màn hình xoay mãi không vào được tài khoản."}
+{"id": "P01-03", "category": "rambling_ui_a2", "raw_ticket": "Chào shop, mình là khách quen mua bên bạn 2 năm nay rồi, đồ giao nhanh lắm mình rất thích. Hôm nay rảnh lên góp ý nhỏ xíu thôi là cái nút Áp dụng mã ở trang thanh toán trên màn hình nhỏ nó hơi bị che mất nửa chữ, vẫn bấm áp mã bình thường nhé, chỉ hơi xấu xíu thôi."}
+{"id": "P01-04", "category": "missing_info_vague", "raw_ticket": "Alo admin ơi app bị sao rồi ấy, xử lý gấp giúp mình với!"}
+{"id": "P01-05", "category": "clear_billing_a1_with_steps", "raw_ticket": "Mình vào Lịch sử đơn hàng, chọn đơn #8821 đã thanh toán hôm qua rồi bấm Xuất hóa đơn VAT, điền mã số thuế xong bấm Xác nhận nhưng nút không tải file PDF về."}

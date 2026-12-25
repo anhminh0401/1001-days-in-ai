@@ -1,0 +1,29 @@
+{
+  "_note": "Bảng tiền xử lý chỉ áp dụng cho văn bản gửi sang TTS (không ảnh hưởng phụ đề hiển thị). Điều chỉnh sau khi nghe test thực tế.",
+  "case_sensitive": {
+    "RAG": "R-A-G",
+    "LLM": "L-L-M",
+    "LLMs": "L-L-M",
+    "MCP": "M-C-P",
+    "API": "A-P-I",
+    "JSON": "Jay-son",
+    "SQL": "S-Q-L",
+    "LoRA": "Lora",
+    "GPU": "G-P-U",
+    "CPU": "C-P-U"
+  },
+  "keep_as_english": [
+    "Context Window",
+    "Agent",
+    "AI Agent",
+    "Token",
+    "Prompt",
+    "Fine-tune",
+    "Embedding",
+    "Vector Database",
+    "Hallucination",
+    "Benchmark",
+    "Workflow",
+    "Open-weight"
+  ]
+}

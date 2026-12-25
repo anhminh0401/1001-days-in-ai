@@ -1,0 +1,40 @@
+# Secrets & local environment (KHÔNG BAO GIỜ PUSH)
+.env
+.env.local
+*.env
+
+# Tài liệu học tập & ghi chú nội bộ / cá nhân (chỉ giữ trên máy local)
+private/
+mock-project/content/inbox/*.md
+!mock-project/content/inbox/README.md
+
+# Python & Test cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime SQLite databases & raw high-volume traces
+*.db
+*.db-journal
+*.sqlite3
+**/outputs/call_traces.jsonl
+
+# Heavy generated media binaries
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.pcm
+mock-project/content/episodes/*/render/
+mock-project/content/episodes/*/slides/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

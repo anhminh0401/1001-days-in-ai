@@ -1,0 +1,30 @@
+{
+  "default_model": "gemini-3.8-flash-tts",
+  "fallback_models": [
+    "gemini-3.8-flash-lite-tts",
+    "gemini-2.5-flash-preview-tts"
+  ],
+  "voice_name": "Charon",
+  "alternative_male_voices": [
+    {
+      "name": "Charon",
+      "vibe": "Nam ấm, điềm tĩnh, truyền cảm, dễ nghe khi giải thích kiến thức"
+    },
+    {
+      "name": "Puck",
+      "vibe": "Nam trẻ trung, năng lượng hơn, hợp video hook nhanh"
+    },
+    {
+      "name": "Orus",
+      "vibe": "Nam chắc chắn, dứt khoát, rõ chữ"
+    },
+    {
+      "name": "Fenrir",
+      "vibe": "Nam giàu biểu cảm, sôi nổi"
+    }
+  ],
+  "style_prompt": "Warm, natural Vietnamese male narrator speaking to a friend about practical AI lessons. Conversational, engaging, clear pacing (slightly brisk for short-form video), smooth code-switching for English AI terms without robotic pauses. Avoid news-anchor stiffness.",
+  "sample_rate": 24000,
+  "channels": 1,
+  "sample_width": 2
+}

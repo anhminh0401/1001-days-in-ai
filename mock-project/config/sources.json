@@ -1,0 +1,71 @@
+{
+  "rss_feeds": [
+    {
+      "name": "OpenAI News",
+      "tier": 1,
+      "category": "official",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "name": "Google AI Blog",
+      "tier": 1,
+      "category": "official",
+      "url": "https://blog.google/technology/ai/rss/"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "tier": 1,
+      "category": "official",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "name": "Simon Willison Weblog",
+      "tier": 2,
+      "category": "practitioner",
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "name": "One Useful Thing (Ethan Mollick)",
+      "tier": 2,
+      "category": "practitioner",
+      "url": "https://www.oneusefulthing.org/feed"
+    },
+    {
+      "name": "Ahead of AI (Sebastian Raschka)",
+      "tier": 2,
+      "category": "research_applied",
+      "url": "https://magazine.sebastianraschka.com/feed"
+    }
+  ],
+  "web_sources_for_search": [
+    {
+      "name": "Anthropic News",
+      "tier": 1,
+      "url": "https://www.anthropic.com/news",
+      "note": "Quét bằng search_web vì không có RSS chính thức ổn định"
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "tier": 1,
+      "url": "https://deepmind.google/discover/blog/",
+      "note": "Quét bằng search_web vì RSS cũ trả HTML"
+    },
+    {
+      "name": "The Batch (DeepLearning.AI)",
+      "tier": 2,
+      "url": "https://www.deeplearning.ai/the-batch/",
+      "note": "Bản tin tổng hợp tuần uy tín"
+    },
+    {
+      "name": "Hugging Face Daily Papers",
+      "tier": 3,
+      "url": "https://huggingface.co/papers",
+      "note": "Chỉ chọn paper có code/demo thực chiến"
+    }
+  ],
+  "hn_algolia": {
+    "enabled": true,
+    "min_points": 100,
+    "queries": ["AI", "LLM", "Agent", "OpenAI", "Anthropic", "Gemini", "Claude"]
+  }
+}

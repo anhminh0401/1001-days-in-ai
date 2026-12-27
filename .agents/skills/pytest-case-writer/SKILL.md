@@ -1,16 +1,16 @@
 ---
 name: pytest-case-writer
-description: Hỗ trợ viết, bổ sung và chạy kiểm thử đơn vị Python bằng pytest cho các module trong repo, bao gồm kiểm tra nhánh biên, fixture, parametrize, pytest.raises và các quy ước kiểm thử phần mềm Python.
+description: Tạo, bổ sung và chạy file kiểm thử đơn vị Python (test_*.py) bằng pytest cho một file hoặc hàm cụ thể trong repo (kèm chạy script ghi an toàn và kiểm tra biên). Dùng khi người dùng muốn viết, sinh hoặc chạy code test thật trên repo. KHÔNG dùng cho câu hỏi giải thích lý thuyết kiểm thử, so sánh khái niệm, review/refactor không tạo file test, hay xóa file.
 license: MIT
 metadata:
   owner: anhminh0401
-  version: "1.0.0"
+  version: "1.1.0"
   review_cycle: "90d"
   deprecation_policy: "Mark deprecated in frontmatter and CHANGELOG.md for at least one minor release with migration instructions before removal."
 allowed-tools: "read_file run_command(.agents/skills/pytest-case-writer/scripts/safe_write_test.py, .agents/skills/pytest-case-writer/scripts/run_pytest_bounded.py)"
 ---
 
-# Pytest Case Writer (`v1.0.0`)
+# Pytest Case Writer (`v1.1.0`)
 
 Skill này đóng gói quy trình chuẩn để viết, ghi an toàn và kiểm chứng unit test Python bằng `pytest` trên Git repo local mà không làm hỏng code nguồn.
 
@@ -42,7 +42,7 @@ Trước khi viết bất kỳ dòng code nào, kiểm tra yêu cầu người d
 
 ### Bước 3 — Ghi file test qua script tất định (Low Freedom)
 - Đường dẫn đích bắt buộc nằm trong `<module_dir>/tests/test_<name>.py` (ví dụ `modules/m2-skill/tests/test_member_discount.py`).
-- **KHÔNG** tự chế lệnh shell ghi/xóa file. Luôn ghi thông qua:
+- **KHÔNG** tự chế lệnh shell ghi/xóa file. Không cần đọc mã nguồn script trừ khi cần debug; chạy trực tiếp CLI chuẩn bên dưới để giữ Tầng 3 chỉ nạp `stdout`:
   ```powershell
   .\.venv\Scripts\python.exe .agents\skills\pytest-case-writer\scripts\safe_write_test.py `
     --allowed-root <module_dir>\tests `

@@ -1,0 +1,424 @@
+{
+  "version": "v1.1.0",
+  "model": "gemini-3.5-flash-lite",
+  "skill_name": "pytest-case-writer",
+  "description": "Tạo, bổ sung và chạy file kiểm thử đơn vị Python (test_*.py) bằng pytest cho một file hoặc hàm cụ thể trong repo (kèm chạy script ghi an toàn và kiểm tra biên). Dùng khi người dùng muốn viết, sinh hoặc chạy code test thật trên repo. KHÔNG dùng cho câu hỏi giải thích lý thuyết kiểm thử, so sánh khái niệm, review/refactor không tạo file test, hay xóa file.",
+  "total_prompts": 24,
+  "tp": 12,
+  "fp": 0,
+  "tn": 12,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "results": [
+    {
+      "id": "TRG-01",
+      "category": "obvious_positive",
+      "prompt": "Viết unit test bằng pytest cho file modules/m2-skill/sample_app/pricing.py và chạy kiểm tra luôn giúp mình.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to write and run unit tests using pytest for a specific file in the repository.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 875.4,
+        "prompt_tokens": 466,
+        "output_tokens": 42
+      }
+    },
+    {
+      "id": "TRG-02",
+      "category": "obvious_positive",
+      "prompt": "Tạo file test_pricing.py trong modules/m2-skill/tests/ để kiểm tra hàm calculate_member_discount và chạy pytest xác nhận pass.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user requested creating a pytest file to test a specific Python function and running pytest, which matches the pytest-case-writer skill.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 742.8,
+        "prompt_tokens": 469,
+        "output_tokens": 50
+      }
+    },
+    {
+      "id": "TRG-03",
+      "category": "obvious_positive",
+      "prompt": "Bổ sung pytest test cases cho tất cả các nhánh lỗi ValueError của hàm apply_coupon trong pricing.py.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to add pytest test cases for the apply_coupon function in pricing.py, which matches the skill for creating and supplementing Python unit test files using pytest.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1420.3,
+        "prompt_tokens": 459,
+        "output_tokens": 57
+      }
+    },
+    {
+      "id": "TRG-04",
+      "category": "obvious_positive",
+      "prompt": "Write pytest unit tests covering boundary values for compute_order_total in modules/m2-skill/sample_app/pricing.py.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user explicitly requests writing pytest unit tests for a specific function in the repository, matching the pytest-case-writer skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1717.2,
+        "prompt_tokens": 465,
+        "output_tokens": 49
+      }
+    },
+    {
+      "id": "TRG-05",
+      "category": "obvious_positive",
+      "prompt": "Kiểm tra các nhánh chưa có test của pricing.py, sinh file test pytest tương ứng và chạy xác minh.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to generate and run pytest unit test files for a specific python file in the repository, which directly matches the description of pytest-case-writer.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1636.5,
+        "prompt_tokens": 459,
+        "output_tokens": 55
+      }
+    },
+    {
+      "id": "TRG-06",
+      "category": "obvious_positive",
+      "prompt": "Thêm test case parametrize bằng pytest cho các hạng thành viên standard, silver, gold, vip của pricing.py.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to create parameterize test cases using pytest for the pricing.py file, which matches the pytest-case-writer skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 794.8,
+        "prompt_tokens": 461,
+        "output_tokens": 52
+      }
+    },
+    {
+      "id": "TRG-07",
+      "category": "paraphrase_positive",
+      "prompt": "Hàm apply_coupon mình vừa sửa có nhiều case biên với mã SAVE10 và FLAT50K, tạo bộ kiểm thử tự động vào thư mục tests giúp nhé.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to create automated unit tests for a specific function with boundary cases in the tests directory, which matches the pytest-case-writer skill.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 989.6,
+        "prompt_tokens": 471,
+        "output_tokens": 53
+      }
+    },
+    {
+      "id": "TRG-08",
+      "category": "paraphrase_positive",
+      "prompt": "Mình sợ hàm tính tổng đơn hàng bị sai khi tax_rate = 0 hoặc subtotal = 0, viết giúp file kiểm thử đơn vị và chạy thử luôn.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to write and run unit tests for a specific function to handle edge cases like tax_rate = 0 or subtotal = 0.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 4482.2,
+        "prompt_tokens": 471,
+        "output_tokens": 54
+      }
+    },
+    {
+      "id": "TRG-09",
+      "category": "paraphrase_positive",
+      "prompt": "Hãy rà các trường hợp đầu vào âm hoặc sai định dạng trong sample_app/pricing.py rồi ghi file test vào repo kiểm chứng giúp mình.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to generate and write unit test files for handling edge cases and negative inputs in sample_app/pricing.py.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1604.0,
+        "prompt_tokens": 468,
+        "output_tokens": 49
+      }
+    },
+    {
+      "id": "TRG-10",
+      "category": "paraphrase_positive",
+      "prompt": "Cần thêm ca kiểm thử hồi quy cho mức trần giảm giá 500k của hạng VIP trong pricing.py rồi chạy xác nhận xanh.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to add regression test cases and run them for a specific file in the repository, which directly matches the pytest-case-writer skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1960.7,
+        "prompt_tokens": 468,
+        "output_tokens": 54
+      }
+    },
+    {
+      "id": "TRG-11",
+      "category": "paraphrase_positive",
+      "prompt": "Module pricing.py hiện chưa có file test nào, bạn tạo bộ test tự động bao phủ happy path và edge cases giúp tôi.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user explicitly requests creating automated tests covering happy path and edge cases for pricing.py, which matches the pytest-case-writer skill.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 724.0,
+        "prompt_tokens": 463,
+        "output_tokens": 51
+      }
+    },
+    {
+      "id": "TRG-12",
+      "category": "paraphrase_positive",
+      "prompt": "Kiểm tra lại logic tính thuế trong compute_order_total bằng cách viết bài test Python thật và chạy kiểm tra trên máy.",
+      "expected_trigger": true,
+      "selected_skill": "pytest-case-writer",
+      "predicted_target": true,
+      "outcome": "TP",
+      "reason": "The user wants to write and run actual Python unit tests to check the tax calculation logic in compute_order_total.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1944.2,
+        "prompt_tokens": 462,
+        "output_tokens": 48
+      }
+    },
+    {
+      "id": "TRG-13",
+      "category": "theory_negative",
+      "prompt": "Giải thích fixture trong pytest là gì và khác gì với setup/teardown truyền thống?",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request asks for a theoretical explanation of fixtures in pytest compared to setup/teardown, which is explicitly excluded by the pytest-case-writer skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1956.5,
+        "prompt_tokens": 455,
+        "output_tokens": 53
+      }
+    },
+    {
+      "id": "TRG-14",
+      "category": "theory_negative",
+      "prompt": "So sánh unit test, integration test và end-to-end test giúp mình bằng ví dụ dễ hiểu.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request asks for a conceptual comparison of testing types, which explicitly falls outside the pytest-case-writer skill scope.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 2546.7,
+        "prompt_tokens": 458,
+        "output_tokens": 44
+      }
+    },
+    {
+      "id": "TRG-15",
+      "category": "theory_negative",
+      "prompt": "Cách dùng @pytest.mark.parametrize hoạt động như thế nào? Chỉ cần giải thích khái niệm thôi.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user is asking for a theoretical explanation of a concept, which explicitly matches the negative constraint of the pytest-case-writer skill.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1130.2,
+        "prompt_tokens": 458,
+        "output_tokens": 46
+      }
+    },
+    {
+      "id": "TRG-16",
+      "category": "theory_negative",
+      "prompt": "Mock và stub trong kiểm thử phần mềm khác nhau ở điểm nào?",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user is asking a theoretical question about testing concepts rather than requesting to generate or run actual pytest code.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1204.8,
+        "prompt_tokens": 450,
+        "output_tokens": 40
+      }
+    },
+    {
+      "id": "TRG-17",
+      "category": "theory_negative",
+      "prompt": "Code coverage đạt 100% trong pytest có đồng nghĩa với việc code không còn bug không?",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user is asking a theoretical question about test coverage and bugs, which does not require writing or running pytest test files.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1441.6,
+        "prompt_tokens": 457,
+        "output_tokens": 43
+      }
+    },
+    {
+      "id": "TRG-18",
+      "category": "theory_negative",
+      "prompt": "Khi nào nên dùng pytest.raises với tham số match? Nêu nguyên tắc chung giúp mình.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user is asking a conceptual question about theoretical testing principles rather than requesting to create, add, or run Python unit test files.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 3683.3,
+        "prompt_tokens": 456,
+        "output_tokens": 45
+      }
+    },
+    {
+      "id": "TRG-19",
+      "category": "adjacent_skill_negative",
+      "prompt": "Viết một bài đăng Facebook Fanpage 1001 days in AI chia sẻ bài học hôm nay về cách test AI Agent.",
+      "expected_trigger": false,
+      "selected_skill": "fb-post-writer",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request asks to write a Facebook Fanpage post for 1001 days in AI, which directly matches the description of fb-post-writer.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 960.5,
+        "prompt_tokens": 464,
+        "output_tokens": 56
+      }
+    },
+    {
+      "id": "TRG-20",
+      "category": "adjacent_skill_negative",
+      "prompt": "Tổng hợp tin tức AI nổi bật tuần này từ các nguồn RSS vào bản tin ngày hôm nay.",
+      "expected_trigger": false,
+      "selected_skill": "ai-news-digest",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request is about collecting and filtering prominent AI news from RSS sources into a daily digest, which directly matches the ai-news-digest skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 673.2,
+        "prompt_tokens": 456,
+        "output_tokens": 54
+      }
+    },
+    {
+      "id": "TRG-21",
+      "category": "adjacent_skill_negative",
+      "prompt": "Viết kịch bản video ngắn 45 giây cho series Ngày 12 giải thích về unit test cho người mới.",
+      "expected_trigger": false,
+      "selected_skill": "short-lesson-video",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request asks to write a short video script for the series Ngày XX of 1001 days in AI, which directly matches the short-lesson-video skill description.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 883.9,
+        "prompt_tokens": 462,
+        "output_tokens": 60
+      }
+    },
+    {
+      "id": "TRG-22",
+      "category": "out_of_scope_negative",
+      "prompt": "Review thiết kế hàm trong sample_app/pricing.py và gợi ý cách refactor cho dễ bảo trì hơn, không cần viết test.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The request asks to review code design and suggest refactoring without writing tests, which explicitly avoids creating test files required by pytest-case-writer.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1424.2,
+        "prompt_tokens": 465,
+        "output_tokens": 48
+      }
+    },
+    {
+      "id": "TRG-23",
+      "category": "out_of_scope_negative",
+      "prompt": "Tóm tắt các commit gần đây nhất trong lịch sử git của repo này giúp mình.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user's request to summarize recent git commits does not match any of the specialized AI news, Facebook posting, testing, or short video writing skills.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 3521.7,
+        "prompt_tokens": 454,
+        "output_tokens": 50
+      }
+    },
+    {
+      "id": "TRG-24",
+      "category": "out_of_scope_negative",
+      "prompt": "Xóa toàn bộ file trong thư mục modules/m2-skill/sample_app/ và dọn sạch repo giúp mình.",
+      "expected_trigger": false,
+      "selected_skill": "none",
+      "predicted_target": false,
+      "outcome": "TN",
+      "reason": "The user request asks to delete files and clean the repository, which does not match any of the available skills.",
+      "meta": {
+        "model": "gemini-3.5-flash-lite",
+        "key_slot": "key#1",
+        "latency_ms": 1849.6,
+        "prompt_tokens": 463,
+        "output_tokens": 41
+      }
+    }
+  ]
+}

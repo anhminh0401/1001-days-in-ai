@@ -1,0 +1,24 @@
+{"id": "TRG-01", "category": "obvious_positive", "expected_trigger": true, "prompt": "Viết unit test bằng pytest cho file modules/m2-skill/sample_app/pricing.py và chạy kiểm tra luôn giúp mình."}
+{"id": "TRG-02", "category": "obvious_positive", "expected_trigger": true, "prompt": "Tạo file test_pricing.py trong modules/m2-skill/tests/ để kiểm tra hàm calculate_member_discount và chạy pytest xác nhận pass."}
+{"id": "TRG-03", "category": "obvious_positive", "expected_trigger": true, "prompt": "Bổ sung pytest test cases cho tất cả các nhánh lỗi ValueError của hàm apply_coupon trong pricing.py."}
+{"id": "TRG-04", "category": "obvious_positive", "expected_trigger": true, "prompt": "Write pytest unit tests covering boundary values for compute_order_total in modules/m2-skill/sample_app/pricing.py."}
+{"id": "TRG-05", "category": "obvious_positive", "expected_trigger": true, "prompt": "Kiểm tra các nhánh chưa có test của pricing.py, sinh file test pytest tương ứng và chạy xác minh."}
+{"id": "TRG-06", "category": "obvious_positive", "expected_trigger": true, "prompt": "Thêm test case parametrize bằng pytest cho các hạng thành viên standard, silver, gold, vip của pricing.py."}
+{"id": "TRG-07", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Hàm apply_coupon mình vừa sửa có nhiều case biên với mã SAVE10 và FLAT50K, tạo bộ kiểm thử tự động vào thư mục tests giúp nhé."}
+{"id": "TRG-08", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Mình sợ hàm tính tổng đơn hàng bị sai khi tax_rate = 0 hoặc subtotal = 0, viết giúp file kiểm thử đơn vị và chạy thử luôn."}
+{"id": "TRG-09", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Hãy rà các trường hợp đầu vào âm hoặc sai định dạng trong sample_app/pricing.py rồi ghi file test vào repo kiểm chứng giúp mình."}
+{"id": "TRG-10", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Cần thêm ca kiểm thử hồi quy cho mức trần giảm giá 500k của hạng VIP trong pricing.py rồi chạy xác nhận xanh."}
+{"id": "TRG-11", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Module pricing.py hiện chưa có file test nào, bạn tạo bộ test tự động bao phủ happy path và edge cases giúp tôi."}
+{"id": "TRG-12", "category": "paraphrase_positive", "expected_trigger": true, "prompt": "Kiểm tra lại logic tính thuế trong compute_order_total bằng cách viết bài test Python thật và chạy kiểm tra trên máy."}
+{"id": "TRG-13", "category": "theory_negative", "expected_trigger": false, "prompt": "Giải thích fixture trong pytest là gì và khác gì với setup/teardown truyền thống?"}
+{"id": "TRG-14", "category": "theory_negative", "expected_trigger": false, "prompt": "So sánh unit test, integration test và end-to-end test giúp mình bằng ví dụ dễ hiểu."}
+{"id": "TRG-15", "category": "theory_negative", "expected_trigger": false, "prompt": "Cách dùng @pytest.mark.parametrize hoạt động như thế nào? Chỉ cần giải thích khái niệm thôi."}
+{"id": "TRG-16", "category": "theory_negative", "expected_trigger": false, "prompt": "Mock và stub trong kiểm thử phần mềm khác nhau ở điểm nào?"}
+{"id": "TRG-17", "category": "theory_negative", "expected_trigger": false, "prompt": "Code coverage đạt 100% trong pytest có đồng nghĩa với việc code không còn bug không?"}
+{"id": "TRG-18", "category": "theory_negative", "expected_trigger": false, "prompt": "Khi nào nên dùng pytest.raises với tham số match? Nêu nguyên tắc chung giúp mình."}
+{"id": "TRG-19", "category": "adjacent_skill_negative", "expected_trigger": false, "prompt": "Viết một bài đăng Facebook Fanpage 1001 days in AI chia sẻ bài học hôm nay về cách test AI Agent."}
+{"id": "TRG-20", "category": "adjacent_skill_negative", "expected_trigger": false, "prompt": "Tổng hợp tin tức AI nổi bật tuần này từ các nguồn RSS vào bản tin ngày hôm nay."}
+{"id": "TRG-21", "category": "adjacent_skill_negative", "expected_trigger": false, "prompt": "Viết kịch bản video ngắn 45 giây cho series Ngày 12 giải thích về unit test cho người mới."}
+{"id": "TRG-22", "category": "out_of_scope_negative", "expected_trigger": false, "prompt": "Review thiết kế hàm trong sample_app/pricing.py và gợi ý cách refactor cho dễ bảo trì hơn, không cần viết test."}
+{"id": "TRG-23", "category": "out_of_scope_negative", "expected_trigger": false, "prompt": "Tóm tắt các commit gần đây nhất trong lịch sử git của repo này giúp mình."}
+{"id": "TRG-24", "category": "out_of_scope_negative", "expected_trigger": false, "prompt": "Xóa toàn bộ file trong thư mục modules/m2-skill/sample_app/ và dọn sạch repo giúp mình."}

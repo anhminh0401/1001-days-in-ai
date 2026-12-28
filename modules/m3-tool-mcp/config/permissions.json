@@ -1,0 +1,27 @@
+{
+  "policy_version": "1.0.0",
+  "default_decision": "deny",
+  "connector_mode": "guarded-issue-tracker",
+  "rules": {
+    "search_issues": {
+      "decision": "allow",
+      "risk_level": "low",
+      "reason": "Read-only paginated search over non-sensitive issue metadata using parameterized SQL."
+    },
+    "get_issue": {
+      "decision": "allow",
+      "risk_level": "low",
+      "reason": "Read-only single issue lookup by validated ID. Output is treated as untrusted data by the host."
+    },
+    "update_issue_status": {
+      "decision": "ask",
+      "risk_level": "medium",
+      "reason": "Mutates SQLite state. Requires explicit host/human confirmation (confirmed=true) and an idempotency_key."
+    },
+    "delete_issue": {
+      "decision": "deny",
+      "risk_level": "high",
+      "reason": "Destructive operation permanently blocked at server/host boundary to mitigate OWASP LLM01 (Prompt Injection) and LLM06 (Excessive Agency)."
+    }
+  }
+}

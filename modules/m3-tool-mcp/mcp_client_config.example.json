@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "issue-tracker": {
+      "command": "b:/Projects/1001-days-in-ai/.venv/Scripts/python.exe",
+      "args": [
+        "b:/Projects/1001-days-in-ai/modules/m3-tool-mcp/server.py"
+      ],
+      "env": {
+        "MCP_DB_PATH": "b:/Projects/1001-days-in-ai/modules/m3-tool-mcp/data/issues.db",
+        "MCP_PERMISSIONS_PATH": "b:/Projects/1001-days-in-ai/modules/m3-tool-mcp/config/permissions.json"
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ __pycache__/
 *.db
 *.db-journal
 *.sqlite3
+*.log
 **/outputs/call_traces.jsonl
 
 # Heavy generated media binaries

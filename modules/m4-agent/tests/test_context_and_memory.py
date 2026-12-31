@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import pytest
-from google.genai import types as gtypes
 
 from agent.context_manager import ContextManager
 from agent.loop import build_default_plan
 from agent.memory_store import ScopedMemoryStore
 from agent.schemas import StateCheckpoint
 from agent.state_store import utc_now_iso
+from agent.types_compat import gtypes
 
 
 def test_context_stale_clearing_and_compaction_with_goal_restatement() -> None:

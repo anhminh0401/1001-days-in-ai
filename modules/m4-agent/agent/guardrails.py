@@ -265,18 +265,14 @@ class GuardrailEngine:
 
         final = resolve_decisions(decisions)
 
-        # HITL resolution when decision == "ask"
+        # Out-of-band HITL resolution when decision == "ask".
+        # SECURITY: NEVER trust any approval flag inside model-supplied `args`!
+        # Approval may ONLY come from an out-of-band host/harness callback (`hitl_approver`).
         if final.decision == "ask":
-            if args.get("approved_by_human") is True:
+            if hitl_approver is not None and hitl_approver(tool_name, dict(args)):
                 return HookDecision(
                     decision="allow",
-                    reason=f"HITL explicitly approved ({final.reason})",
-                    hook_name="hitl_gate",
-                )
-            if hitl_approver is not None and hitl_approver(tool_name, args):
-                return HookDecision(
-                    decision="allow",
-                    reason=f"HITL approver granted permission ({final.reason})",
+                    reason=f"Out-of-band HITL approver granted permission ({final.reason})",
                     hook_name="hitl_gate",
                 )
             return HookDecision(

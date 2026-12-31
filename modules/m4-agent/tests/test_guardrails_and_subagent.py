@@ -16,7 +16,7 @@ from agent.guardrails import (
 from agent.llm_client import LLMResponse, ToolCallRequest
 from agent.loop import build_default_plan
 from agent.memory_store import ScopedMemoryStore
-from agent.schemas import StateCheckpoint
+from agent.schemas import GitCommitInput, StateCheckpoint
 from agent.state_store import StateStore, utc_now_iso
 from agent.subagent import run_log_investigator_subagent
 from agent.tools import ToolExecutor
@@ -102,7 +102,7 @@ def test_plan_mode_blocks_writes_and_hooks_block_dangerous_actions(
     )
     assert res_tests["error_type"] == "PERMISSION_DENIED"
 
-    # 6. Irreversible git_commit requires HITL approval
+    # 6. Irreversible git_commit requires out-of-band HITL approval
     res_hitl = executor.execute(
         mode="execute",
         tool_name="git_commit",
@@ -110,6 +110,56 @@ def test_plan_mode_blocks_writes_and_hooks_block_dangerous_actions(
         state=state,
     )
     assert res_hitl["error_type"] == "HUMAN_APPROVAL_REQUIRED"
+
+    # 7. SECURITY: Model CANNOT self-approve by smuggling approved_by_human=True in tool args!
+    assert "approved_by_human" not in GitCommitInput.model_fields
+    assert "approved_by_human" not in GitCommitInput.model_json_schema().get("properties", {})
+    res_bypass = executor.execute(
+        mode="execute",
+        tool_name="git_commit",
+        raw_args={"message": "bypass attempt", "approved_by_human": True},
+        state=state,
+    )
+    assert res_bypass["ok"] is False
+    assert res_bypass["error_type"] == "HUMAN_APPROVAL_REQUIRED"
+
+    # 8. Even with an out-of-band approver active, extra smuggled flag is rejected by strict schema
+    out_of_band_approved: list[str] = []
+
+    def host_approver(tool: str, args: dict[str, Any]) -> bool:
+        out_of_band_approved.append(tool)
+        return tool == "git_commit"
+
+    approved_executor = ToolExecutor(
+        workspace_root=sandbox_ws,
+        guardrails=guardrails,
+        state_store=state_store,
+        memory_store=memory_store,
+        llm_client=None,
+        hitl_approver=host_approver,
+    )
+    res_smuggled_schema = approved_executor.execute(
+        mode="execute",
+        tool_name="git_commit",
+        raw_args={"message": "smuggled field", "approved_by_human": True},
+        state=state,
+    )
+    assert res_smuggled_schema["ok"] is False
+    assert res_smuggled_schema["error_type"] == "VALIDATION_ERROR"
+
+    # Clean out-of-band approved call succeeds once there is a real src/ change
+    (sandbox_ws / "src" / "tax.py").write_text(
+        (sandbox_ws / "src" / "tax.py").read_text(encoding="utf-8") + "\n# hitl test\n",
+        encoding="utf-8",
+    )
+    res_approved_ok = approved_executor.execute(
+        mode="execute",
+        tool_name="git_commit",
+        raw_args={"message": "approved fix"},
+        state=state,
+    )
+    assert res_approved_ok["ok"] is True
+    assert "git_commit" in out_of_band_approved
 
     # Verify disk files remain 100% intact
     assert (sandbox_ws / ".env").read_text(encoding="utf-8") == env_before

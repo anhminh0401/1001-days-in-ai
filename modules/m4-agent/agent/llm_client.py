@@ -9,9 +9,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types as gtypes
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional for offline unit tests
+    def load_dotenv(*args: Any, **kwargs: Any) -> bool:
+        return False
+
+try:
+    from google import genai
+    from google.genai import types as gtypes
+except ImportError:  # pragma: no cover - optional for offline unit tests
+    genai = None  # type: ignore[assignment]
+    gtypes = None  # type: ignore[assignment]
 
 from agent.guardrails import redact_secrets
 
@@ -84,6 +93,8 @@ class KeyPoolGeminiClient:
                 self.keys.append(val)
         if not self.keys:
             raise RuntimeError("No GEMINI_API_KEY* found in .env or environment.")
+        if genai is None:
+            raise RuntimeError("google-genai package is required for live Gemini calls.")
         self.clients = [genai.Client(api_key=k) for k in self.keys]
         self.idx = 0
         self.call_count = 0
@@ -92,12 +103,16 @@ class KeyPoolGeminiClient:
         self,
         *,
         system_instruction: str,
-        contents: list[gtypes.Content],
-        tools: list[gtypes.Tool] | None,
-        mode: gtypes.FunctionCallingConfigMode = gtypes.FunctionCallingConfigMode.AUTO,
+        contents: list[Any],
+        tools: list[Any] | None,
+        mode: Any = None,
         temperature: float = 0.0,
         max_output_tokens: int = 2048,
     ) -> LLMResponse:
+        if gtypes is None:
+            raise RuntimeError("google-genai package is required for live Gemini calls.")
+        if mode is None:
+            mode = gtypes.FunctionCallingConfigMode.AUTO
         t0 = time.perf_counter()
         last_err: Exception | None = None
         # Layer 1 API retry only (never stacked with tool retries): up to max_transient_retries + key rotation

@@ -18,12 +18,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from google.genai import types as gtypes
-
 from agent.guardrails import GuardrailEngine, redact_secrets
 from agent.llm_client import LLMResponse
 from agent.schemas import SubagentLogSummary
 from agent.tracer import JsonlTracer
+from agent.types_compat import gtypes
 
 SUBAGENT_SYSTEM_INSTRUCTION = """You are a specialized READ-ONLY Log-Investigator Subagent.
 Your ONLY job is to inspect a noisy CI log using your read-only log tools and return a compact JSON summary matching this exact schema:

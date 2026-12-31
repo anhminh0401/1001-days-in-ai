@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from google.genai import types as gtypes
 from pydantic import BaseModel, ValidationError
 
 from agent.guardrails import GuardrailEngine, redact_secrets
+from agent.types_compat import gtypes
 from agent.memory_store import ScopedMemoryStore
 from agent.schemas import (
     AnalyzeCiLogInput,

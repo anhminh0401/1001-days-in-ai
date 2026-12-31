@@ -128,7 +128,6 @@ class ReadMemoryInput(StrictModel):
 class GitCommitInput(StrictModel):
     message: str = Field(..., min_length=3, max_length=200)
     idempotency_key: str | None = Field(default=None, max_length=128)
-    approved_by_human: bool = Field(default=False)
 
 
 class RunShellCommandInput(StrictModel):

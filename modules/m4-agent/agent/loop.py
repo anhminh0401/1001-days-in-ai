@@ -19,8 +19,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-from google.genai import types as gtypes
-
 from agent.context_manager import ContextManager, ContextStats
 from agent.guardrails import GuardrailEngine, snapshot_directory_hashes
 from agent.llm_client import LLMResponse
@@ -28,6 +26,7 @@ from agent.schemas import PlanStep, StateCheckpoint, TypedPlan
 from agent.state_store import StateStore, canonical_hash, utc_now_iso
 from agent.tools import DEFAULT_EXPOSED_TOOLS, ToolExecutor, build_gemini_tool_bundle
 from agent.tracer import JsonlTracer, classify_run_failures
+from agent.types_compat import gtypes
 
 AGENT_SYSTEM_INSTRUCTION = """You are a bounded L2 CI/pytest-debugging Agent working inside a local Python Git repository.
 
@@ -120,9 +119,11 @@ def run_agent_loop(
     initial_plan: TypedPlan | None = None,
     resume_from_checkpoint: bool = False,
     run_id: str | None = None,
+    system_instruction: str | None = None,
 ) -> AgentRunResult:
     """Execute the bounded raw agent loop with full guardrails, checkpointing, and tracing."""
     cfg = config or LoopConfig()
+    active_system_instruction = system_instruction or AGENT_SYSTEM_INSTRUCTION
     t_start = time.perf_counter()
     baseline_test_hashes = snapshot_directory_hashes(workspace_root, "tests")
 
@@ -163,7 +164,7 @@ def run_agent_loop(
     # 2. Build deterministic stable tool declarations & ContextManager (AG 05)
     gemini_tools, tools_schema_snapshot = build_gemini_tool_bundle(cfg.exposed_tools)
     ctx_mgr = ContextManager(
-        system_instruction=AGENT_SYSTEM_INSTRUCTION,
+        system_instruction=active_system_instruction,
         tools_schema_snapshot=tools_schema_snapshot,
         max_context_tokens=cfg.max_context_tokens,
         compaction_trigger_ratio=cfg.compaction_trigger_ratio,
@@ -248,13 +249,13 @@ def run_agent_loop(
 
         # Manage context budget before calling LLM (A05, AG 05)
         prefix_stable = prefix_stable and ctx_mgr.verify_prefix_stability(
-            AGENT_SYSTEM_INSTRUCTION, tools_schema_snapshot
+            active_system_instruction, tools_schema_snapshot
         )
         contents, ctx_stats = ctx_mgr.manage(contents, state)
         ctx_history.append(ctx_stats)
 
         resp: LLMResponse = llm_client.generate(
-            system_instruction=AGENT_SYSTEM_INSTRUCTION,
+            system_instruction=active_system_instruction,
             contents=contents,
             tools=gemini_tools,
             mode=gtypes.FunctionCallingConfigMode.AUTO,

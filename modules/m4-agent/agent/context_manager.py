@@ -13,9 +13,8 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from google.genai import types as gtypes
-
 from agent.schemas import StateCheckpoint
+from agent.types_compat import gtypes
 
 
 def estimate_tokens_from_text(text: str) -> int:

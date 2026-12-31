@@ -1,0 +1,1 @@
+"""Mini Pricing Service package."""

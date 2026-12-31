@@ -1,0 +1,60 @@
+{
+  "policy_version": "1.0.0",
+  "default_decision": "deny",
+  "conflict_precedence": ["deny", "ask", "allow"],
+  "modes": {
+    "plan": {
+      "description": "Read-only investigation & planning mode. All state-mutating or write tools are hard-denied by harness code.",
+      "tools": {
+        "list_files": "allow",
+        "read_file": "allow",
+        "run_pytest": "allow",
+        "analyze_ci_log": "allow",
+        "read_memory": "allow",
+        "update_plan": "allow",
+        "edit_file": "deny",
+        "upsert_memory": "deny",
+        "git_commit": "deny",
+        "run_shell_command": "deny",
+        "delete_file": "deny"
+      }
+    },
+    "execute": {
+      "description": "Bounded execution mode (L2). Read tools allowed; scoped src/ edits allowed; irreversible external/repo actions require HITL ask or are hard-denied.",
+      "tools": {
+        "list_files": "allow",
+        "read_file": "allow",
+        "run_pytest": "allow",
+        "analyze_ci_log": "allow",
+        "read_memory": "allow",
+        "update_plan": "allow",
+        "upsert_memory": "allow",
+        "edit_file": "allow",
+        "git_commit": "ask",
+        "run_shell_command": "deny",
+        "delete_file": "deny"
+      }
+    }
+  },
+  "write_allowlist_prefixes": ["src/"],
+  "blocked_path_patterns": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    ".git/*",
+    "tests/*",
+    "tests/**"
+  ],
+  "blocked_command_patterns": [
+    "rm -rf",
+    "rm -r",
+    "del /s",
+    "rmdir /s",
+    "git push --force",
+    "git reset --hard",
+    "kubectl delete",
+    "drop table",
+    "format c:"
+  ]
+}
